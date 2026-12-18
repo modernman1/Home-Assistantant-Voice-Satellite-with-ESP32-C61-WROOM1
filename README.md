@@ -5,6 +5,16 @@ with Max98357A Amplifier, INMP441 digital microphone and a 4-ohm speaker to crea
 The ESP32-C61 has 2MB Psram, supports WiFi-6 and uses much less power compared to ESP32-S3.
 (My other project using Xaio ESP32-C6 without Psram works, but doesn't support media player while this setup does. Both C6 and C61 have only 1 I2S bus, so speaker and mic share the bus and can't listen while playing or play while listening.)
 
+December 2026 yaml updated - additional substitutions added, OTA password removed - changed to Encryption as recommended by HA/ESPHomeBuilder, and code changes to make wake word chime optional (when the chime is enabled, the beginning of the STT stream sent to HA has a large noise spike that can interfere with speech detection if the user speaks too soon after the chime).
+
+HA provides a way to capture the audio streamed to it by Voice Assistants - very useful for troubleshooting:
+ Add the following to the HA  configuration.yaml (HA must be re-started for the change to take effect):
+
+assist_pipeline:
+  debug_recording_dir: /share/assist_pipeline
+(causes voice assistant streams to be recorded in the specified directory in .wav format)
+If you enable this, every stream will be recorded until you remove debug_recording_dir - so don't forget as it could use significant disk space over time.
+
 COMPONENTS:
 Espressif ESP32-C61-WROOM1-DevKitC-1 (Amazon ASIN B0F8HTHXWS)
 
