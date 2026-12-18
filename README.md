@@ -11,7 +11,9 @@ HA provides a way to capture the audio streamed to it by Voice Assistants - very
  Add the following to the HA  configuration.yaml (HA must be re-started for the change to take effect):
 
 assist_pipeline:
+
   debug_recording_dir: /share/assist_pipeline
+  
 (causes voice assistant streams to be recorded in the specified directory in .wav format)
 If you enable this, every stream will be recorded until you remove debug_recording_dir - so don't forget as it could use significant disk space over time.
 
